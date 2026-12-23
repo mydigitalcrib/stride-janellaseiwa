@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "byb.trend-report/1",
+  "title": "Behind Your Brand trend report",
+  "description": "One trend report for one creator. ChatGPT, Claude and Codex all write this same file. Leave out what isn't known; never invent it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "creator", "type", "language", "title", "summary", "period", "version", "createdBy", "figuresChecked", "items"],
+  "properties": {
+    "schema": { "const": "byb.trend-report/1" },
+    "creator": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,40}$", "description": "The portal's name for the creator, for example noravale." },
+    "type": { "enum": ["weekly", "monthly", "quarterly", "annual", "seasonal"] },
+    "language": { "enum": ["en", "es"], "description": "The language the report is written in." },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "subtitle": { "type": "string", "maxLength": 200 },
+    "summary": { "type": "string", "minLength": 20, "maxLength": 900, "description": "What this report says, in a few sentences, to the creator." },
+    "period": { "$ref": "#/$defs/dates", "description": "The days the report is about. For a forecast, the days it looks ahead to." },
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": { "from": { "$ref": "#/$defs/date" }, "to": { "$ref": "#/$defs/date" }, "checkedOn": { "$ref": "#/$defs/date" } },
+      "description": "When the research was done, and the last day the figures were checked."
+    },
+    "version": { "type": "integer", "minimum": 1, "description": "1 the first time. A correction of a published report is 2, 3… with a changeNote." },
+    "changeNote": { "type": "string", "maxLength": 300 },
+    "createdBy": { "enum": ["claude", "chatgpt", "codex", "michelle", "pdf-import"] },
+    "figuresChecked": { "type": "boolean", "description": "True only when every number was checked against its source." },
+    "highlights": {
+      "type": "array", "maxItems": 5,
+      "items": { "type": "object", "additionalProperties": false, "required": ["title", "body"], "properties": { "title": { "type": "string" }, "body": { "type": "string" } } }
+    },
+    "items": { "type": "array", "maxItems": 60, "items": { "$ref": "#/$defs/item" } },
+    "audience": {
+      "type": "array", "maxItems": 20,
+      "description": "What the audience is saying or asking.",
+      "items": { "type": "object", "additionalProperties": false, "required": ["text"], "properties": { "text": { "type": "string" }, "source": { "$ref": "#/$defs/source" } } }
+    },
+    "sections": {
+      "type": "array", "maxItems": 20,
+      "description": "Anything else worth reading: a challenge, sounds, dates to remember, or the text of an imported PDF.",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["title", "paragraphs"],
+        "properties": { "title": { "type": "string" }, "paragraphs": { "type": "array", "items": { "type": "string" } }, "steps": { "type": "array", "items": { "type": "string" } } }
+      }
+    },
+    "limits": { "type": "array", "items": { "type": "string" }, "description": "What the research couldn't confirm." },
+    "sources": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/source" } }
+  },
+  "$defs": {
+    "date": { "type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "dates": { "type": "object", "additionalProperties": false, "required": ["start", "end"], "properties": { "start": { "$ref": "#/$defs/date" }, "end": { "$ref": "#/$defs/date" } } },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["label", "url"],
+      "properties": {
+        "label": { "type": "string", "minLength": 2 },
+        "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "checkedOn": { "$ref": "#/$defs/date" },
+        "evidence": { "type": "string", "description": "What this page shows, in one sentence." }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "kind", "nature", "name", "description"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,60}$", "description": "Short and permanent. Keep the same key in a new version, so the creator's saved ideas aren't lost." },
+        "kind": { "enum": ["trend", "idea"], "description": "A trend is something seen or expected. An idea is something to film." },
+        "nature": { "enum": ["observed", "prediction", "suggestion"], "description": "observed: seen, with a source. prediction: expected, with a confidence. suggestion: an idea, neither of the two." },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 5 },
+        "platforms": { "type": "array", "items": { "enum": ["Instagram", "TikTok", "YouTube", "Pinterest", "Facebook", "Other"] } },
+        "category": { "type": "string", "maxLength": 60, "description": "For example Home, Beauty, Family, Travel." },
+        "pillar": { "type": "string", "maxLength": 60, "description": "Which of the creator's content pillars it belongs to." },
+        "whyItMatters": { "type": "string" },
+        "whyItFits": { "type": "string" },
+        "hook": { "type": "string" },
+        "execution": { "type": "array", "items": { "type": "string" }, "description": "How to film it, step by step." },
+        "adaptation": { "type": "string", "description": "How to make it theirs." },
+        "caption": { "type": "string" },
+        "format": { "type": "string" },
+        "effort": { "type": "string" },
+        "caution": { "type": "string" },
+        "commercial": { "type": "string", "description": "What it could mean for brand work. Never a promise." },
+        "brandCategories": { "type": "array", "items": { "type": "string" }, "description": "Kinds of brands, not names of prospects." },
+        "maturity": { "enum": ["emerging", "growing", "peak", "fading", "evergreen"] },
+        "confidence": { "enum": ["low", "medium", "high"], "description": "How sure the forecast is. Needed for a prediction." },
+        "window": { "type": "object", "additionalProperties": false, "properties": { "from": { "$ref": "#/$defs/date" }, "to": { "$ref": "#/$defs/date" }, "note": { "type": "string" } }, "description": "When to post it." },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } }
+      }
+    }
+  }
+}

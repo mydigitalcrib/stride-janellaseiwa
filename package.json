@@ -1,0 +1,55 @@
+{
+  "name": "behind-your-brand",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Behind Your Brand: a private portal where each creator sees what their talent manager is doing for them.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node tools/local/start.ts",
+    "dev:fresh": "node tools/local/start.ts --fresh",
+    "dev:web": "vite --port 5220 --strictPort",
+    "dev:backend": "node tools/local/server.ts",
+    "build": "tsc --noEmit && vite build",
+    "build:preview": "vite build --mode preview --outDir dist-preview --base ./",
+    "typecheck": "tsc --noEmit",
+    "report": "node tools/reports/cli.ts",
+    "share-code": "node tools/share-code.mjs",
+    "copy-to-os": "node tools/copy-to-stride-os.mjs",
+    "check-private": "node tools/check-private.mjs",
+    "test": "node --test --test-concurrency=4 \"tests/*.test.ts\"",
+    "test:browser": "playwright test",
+    "test:with-os": "playwright test --config playwright.os.config.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource/pixelify-sans": "^5.3.0",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.96.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "pdf-lib": "^1.17.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "yaml": "^2.9.1"
+  }
+}

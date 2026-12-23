@@ -1,0 +1,34 @@
+# This repository is PUBLIC. Code and invented demo data only: never real creators' business data, reports or files.
+node_modules/
+dist/
+dist-preview/
+.local/
+.test-output/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+Thumbs.db
+
+# Real reports, exports and documents
+inbox/
+exports/
+*.pdf
+*.csv
+*.xls
+*.xlsx
+*.doc
+*.docx
+*.zip
+*.har
+
+# Credentials. The keys that open the real database are kept outside every repository (docs/DEPLOYMENT.md).
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+connection.json
