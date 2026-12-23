@@ -30,7 +30,7 @@ Updated 23 December 2026. **Nothing is online.** No account has been created, no
 | Check | Result |
 | --- | --- |
 | `npm test` | 35 of 35 |
-| `npm run test:browser` | 42 of 42 |
+| `npm run test:browser` | 43 of 43 |
 | `npm run test:with-os` | 2 of 2: the whole journey, and the page in four looks |
 | Creator Portals checks in Stride OS | 54 of 54 |
 | All of Stride OS's checks | 26 files of 26 |

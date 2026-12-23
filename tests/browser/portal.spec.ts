@@ -201,6 +201,29 @@ test('a new creator needs no new code: publish, invite, first visit, pause and l
   await expect(page.getByText('already been used or has expired')).toBeVisible();
 });
 
+// With "less movement" on, a colour must change at once. If it's animated, even for an instant, the text is dark on a dark page until it catches up.
+test('with less movement, no text is ever in the other look’s colour', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the same on both sizes');
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await enter(page, 'nora@demo.test');
+  await page.addInitScript(() => {
+    const seen: string[] = ((window as any).wrongColours = []);
+    const look = () => {
+      const title = document.querySelector('main h1');
+      if (title && document.documentElement.dataset.mode === 'dark' && getComputedStyle(title).color !== 'rgb(241, 233, 223)') seen.push(getComputedStyle(title).color);
+      requestAnimationFrame(look);
+    };
+    look();
+    new MutationObserver(look).observe(document, { subtree: true, childList: true });
+  });
+  for (const address of ['/opportunities', '/trends?show=ideas', '/goals']) {
+    await page.goto(address);
+    await page.locator('main h1').waitFor();
+    await page.waitForLoadState('networkidle');
+    expect(await page.evaluate(() => (window as any).wrongColours.slice(0, 3)), address).toEqual([]);
+  }
+});
+
 // The colours are the same on both sizes, so contrast is checked on the computer in both looks, and everything else once per size.
 for (const who of ['nora', 'sol'] as const) for (const look of ['light', 'dark'] as const) for (const half of [0, 1]) {
   test(`pages fit and are readable: ${who}, ${look}, part ${half + 1}`, async ({ page, isMobile }) => {

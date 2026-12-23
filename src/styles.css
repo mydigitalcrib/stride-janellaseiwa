@@ -451,6 +451,7 @@
   @keyframes turn { to { rotate: 1turn; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  /* Off, not just very short: a short one still makes inherited colours arrive late, one level at a time. */
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media print { .top, .tabs, .ribbon, .plan, .toc { display: none !important; } }
